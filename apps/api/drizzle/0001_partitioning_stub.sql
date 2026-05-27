@@ -1,0 +1,9 @@
+-- Partitioning roadmap (not applied in local dev — see ARCHITECTURE.md)
+-- When measurements exceeds ~10M rows, migrate to range partitioning by recorded_at:
+--
+-- ALTER TABLE measurements RENAME TO measurements_legacy;
+-- CREATE TABLE measurements (
+--   ... same columns ...
+-- ) PARTITION BY RANGE (recorded_at);
+-- CREATE TABLE measurements_y2026m05 PARTITION OF measurements
+--   FOR VALUES FROM ('2026-05-01') TO ('2026-06-01');
